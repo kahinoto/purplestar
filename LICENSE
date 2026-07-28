@@ -1,0 +1,53 @@
+このリポジトリには、二種類の著作物が含まれています。
+それぞれ扱いが異なりますので、以下に分けて記します。
+
+================================================================
+1. カヒノトが書いた部分（整形層・描画層・解説文・意匠）
+================================================================
+
+Copyright (c) 2026 カヒノト (Kahinoto). All Rights Reserved.
+
+これはカヒノトが自分の鑑定のために作った道具であり、
+一般に公開・配布することを目的としたものではありません。
+内容の正確性についていかなる保証もいたしません。
+ご覧になる方は、ご自身の判断と責任においてお使いください。
+
+複製・改変・再配布の許諾は与えていません。
+（ソースが閲覧できるのは、GitHub Pages が公開リポジトリからのみ
+　配信される仕組みによるものであって、利用許諾の意思表示ではありません。）
+
+================================================================
+2. 同梱しているサードパーティ製ソフトウェア
+================================================================
+
+排盤エンジンとして iztro を index.html に埋め込んで同梱しています。
+これは MIT License で提供されており、以下の著作権表示と許諾条項を
+そのまま保持することが条件です。本ファイルおよび index.html 内の
+コメントの双方に、その全文を掲げます。
+
+----------------------------------------------------------------
+iztro — 紫微斗数・八字の排盤ライブラリ
+https://github.com/SylarLong/iztro
+
+MIT License
+
+Copyright (c) 2023 All Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+----------------------------------------------------------------
