@@ -127,6 +127,18 @@
   .ktag{font-size:9.5px;font-weight:700;color:#fff;background:#7a2e2e;border-radius:9px;padding:1px 7px;margin-left:7px;vertical-align:middle;}
   .ktag.sp{background:#8a6a1a;}
   .kbody{font-size:12.5px;line-height:1.75;color:var(--ink);}
+  /* 読み替え層（カヒノトの読み）＝古典の記述と一目で見分ける。紫は「カヒノト独自」の色 */
+  .sline.yomi{border-left:3px solid #6a3d9a;background:#f6f1fb;padding:4px 9px;border-radius:0 4px 4px 0;color:#3d2a55;}
+  .sline.yomi.pal{margin-top:6px;}
+  .sline.yomi b{color:#4a2d6b;}
+  .sline.yomi b.ylabel{display:inline-block;font-size:9.5px;color:#fff;background:#6a3d9a;
+    border-radius:9px;padding:1px 8px;margin-right:2px;vertical-align:1px;letter-spacing:.04em;}
+  .ymini{display:block;margin-top:3px;padding-left:8px;border-left:2px solid #c3a7dd;font-size:12px;color:#3d2a55;}
+  .ymini b{color:#4a2d6b;}
+  .ymini b.ymark{font-size:10px;color:#6a3d9a;letter-spacing:.04em;}
+  .kbody .sline.yomi{margin-top:7px;}
+  .krow.yomirow{background:#f8f4fc;border-radius:6px;border-top:1px solid #e0d2ee;margin-bottom:6px;}
+  .krow.yomirow .kh{color:#5b3080;}
   .pbody u{text-decoration:none;font-weight:700;color:#4a4034;background:linear-gradient(transparent 62%,#f0e0b8 62%);padding:0 1px;}
   .note{max-width:760px;margin:12px auto 0;font-size:11px;color:var(--sub);line-height:1.7;}
   .foot{max-width:760px;margin:28px auto 8px;padding-top:14px;border-top:1px solid var(--line);
@@ -196,9 +208,11 @@
 
 <details class="pwrap" open><summary>▼ 格局の詳しい読み</summary><div class="kakudetail" id="kakudetail"></div></details>
 
+<details class="pwrap"><summary>▼ 現代への読み替え（カヒノトの構え）</summary><div class="kakudetail" id="yomikae"></div></details>
+
 <details class="pwrap" open><summary>▼ 十二宮詳解（各宮の読み）</summary><div class="palaces" id="palaces"></div></details>
 
-<p class="note">※出生地の経度から地方時を補正し<b>真太陽時</b>で時辰を決めます（経度差方式・均時差は含めず）。<b>日本の出生は東経135度が基準</b>——他ソフトと食い違うときは、まず真太陽時の分数を確かめてください。金色の線は<b>命宮の三方四正</b>（本宮＋三合2宮＋対宮）。<b>流年</b>欄の西暦で、各宮に<b>流年・小限の十二宮名</b>（<span style="color:#c0272d">赤＝流</span>／<span style="color:#6a3d9a">紫＝限</span>）を全宮に配当。大限命宮は右上に印き、中央に流年干支・流年四化・小限を表示。星名・宮名・格局などはクリックすると解説が出ます。三方四正の基準宮切替と要素解説ページは次段階。</p>
+<p class="note">※出生地の経度から地方時を補正し<b>真太陽時</b>で時辰を決めます（経度差方式・均時差は含めず）。<b>日本の出生は東経135度が基準</b>——他ソフトと食い違うときは、まず真太陽時の分数を確かめてください。金色の線は<b>命宮の三方四正</b>（本宮＋三合2宮＋対宮）。<b>流年</b>欄の西暦で、各宮に<b>流年・小限の十二宮名</b>（<span style="color:#c0272d">赤＝流</span>／<span style="color:#6a3d9a">紫＝限</span>）を全宮に配当。大限命宮は右上に印き、中央に流年干支・流年四化・小限を表示。<b>紫の枠と「カヒノトの読み」の札</b>は<b>読み替え表-紫微斗数</b>の層——古典の記述は書き換えず、その下に自分の読みを重ねています（⭐＝鑑定で実演済み／⚠️＝未検証の演繹／⛔＝渡してはいけない線）。星名・宮名・格局などはクリックすると解説が出ます。三方四正の基準宮切替と要素解説ページは次段階。</p>
 
 <footer class="foot">
   <p><b>これはカヒノトが自分の鑑定のために作った道具です。</b>一般に公開・配布することを目的としたものではなく、内容の正確性についていかなる保証もいたしません。ご覧になる方は、ご自身の判断と責任においてお使いください。</p>
@@ -573,7 +587,7 @@
       '財帛宮': '金銭の稼ぎ方・使い方・財運を見る宮。',
       '疾厄宮': '体質・健康・かかりやすい病を見る宮。',
       '遷移宮': '外の世界・社会での顔・移動・対外的な対人を見る宮。',
-      '交友宮': '友人・同輩・顧客・部下との関係を見る宮（僕役宮）。',
+      '奴僕宮': '部下・後輩・弟子・受講者・顧客——自分が影響を与える対象との関係を見る宮。古典本文の語は「奴僕」（僕役・交友は後世の呼称）。',
       '官祿宮': '仕事・地位・キャリア・事業を見る宮。',
       '田宅宮': '不動産・家庭環境・財の蔵を見る宮。',
       '福德宮': '精神・楽しみ・価値観・晩年の福を見る宮。',
@@ -1167,6 +1181,83 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.ZiweiKakuFlow = api;
 })(typeof window !== 'undefined' ? window : globalThis);
+// 読み替え層（カヒノトの読み）。正本＝[[読み替え表-紫微斗数]]（2026-08-20）。
+// 作法：象は動かさず、辞だけを繋ぎ直す。古典の記述（dict/stardb/subdb/kakuflow）は書き換えず、この層を上に重ねる。
+// 印の意味 ⭐＝鑑定で実演済み ／ ⚠️＝伝統宮意からの演繹（未検証） ／ ⛔＝渡してはいけない線
+(function (root) {
+
+  // ---- 十二宮（キーはiztro宮名。僕役＝奴僕宮）----
+  var PAL = {
+    '命宮': '変更不要。三方四正で読む姿勢も不変。',
+    '兄弟': '<b>横の対等な関係すべて</b>——同僚・仲間・共同者・盟友。一人っ子でも疎遠でも<b>空にしない</b>。⚠️ 古典は兄弟宮＝内（身内の平輩）／奴僕宮＝外（社会の人事）という内外の軸も持つ。',
+    '夫妻': '<b>最も近い一人との関係の型</b>。婚姻に限らない——同性の関係も、事実婚も、生涯の相棒も同じ宮で読む。<b>独身の相談者にも読める宮になる</b>。',
+    '子女': '<b>自分が育てるもの全般</b>——弟子・作品・事業・企画。古典が同時に性愛・愛情表現の宮としていた層は、そのまま生きる。',
+    '財帛': '<b>金の入口と、金の扱い方</b>。現代は入口が複数ある。「一本の禄」を前提に読まない。',
+    '疾厄': '<b>身体の癖・消耗の出方・回復の仕方</b>。⛔ 診断名を言わない。「宿命」ではなく<b>「受診の勧め」に翻訳する窓口</b>として使う。',
+    '遷移': '<b>外に出たときの自分・他人から見える顔</b>。オンライン上の顔も含める。移動が特別な出来事だった時代の語である。',
+    '僕役': '⭐ <b>自分が影響を与える対象</b>——部下・後輩・弟子・受講者・顧客への態度と、その影響の度合い。<b>「目下」ではなく「影響を与える対象」と定義すれば、部下のいない相談者でも宮は暗くならない</b>。⛔ 交友宮とは呼ばない（→ 構えの節）。⛔ 相談者に「奴僕」の語は出さない＝卓上では機能で言う（「後進の方への接し方」「率いておられる方々への影響」）。',
+    '官祿': '<b>世に出す口</b>。勤め先とは限らない——複業・独立・匿名活動・作品発表もここ。<b>口が複数ある人は、宮を一つの職場に固定して読まない</b>。',
+    '田宅': '<b>拠点と蓄積</b>。持ち家に限らない。賃貸・書庫・データ・工房も拠点である。',
+    '福德': '⭐ <b>内面の処理の質・何で回復するか</b>。現代では最重要級の宮になる。「自己修正が効くか／どこで詰まるか」は<b>ここと父母宮</b>に出る。',
+    '父母': '<b>目上との関係・庇護・「指摘が入る経路」</b>。親と疎遠でも<b>空にしない</b>。指摘を吸収できるか否かは、この宮の様相に出る（相貌の層は別途）。',
+  };
+
+  // ---- 星（吉凶の再配置）----
+  var STAR = {
+    '紫微': '<b>場を預かる器</b>。⚠️ 同時に「面子を折られると防衛に回る」回路でもある。左輔右弼を欠く孤君は特に。',
+    '天機': '<b>修正力・企画力</b>。軌道を直せる人。化忌に落ちると空回りと疑心へ転ずる。',
+    '太陽': '⛔ 父・夫への性別固定は採らない。<b>外へ向かう光</b>として読む。',
+    '太陰': '⛔ 母・妻への性別固定は採らない。<b>内へ向かう光</b>——内向的な蓄積・分析・夜の仕事。',
+    '武曲': '<b>硬さ・実務・数字</b>。⚠️ 意地に転ぶと指摘を跳ね返す。',
+    '天同': '<b>摩擦を避ける力</b>。現代では<b>消耗しにくさ</b>として効く。',
+    '廉貞': '<b>こだわり・美意識・審美</b>。化忌で執着へ。',
+    '天府': '<b>保管・調整・場を整える力</b>。',
+    '貪狼': '⭐ <b>多才・社交・複数の関心</b>。新奇性の強い人と親和する。⚠️ 修正でなく取り繕いに流れうる点だけ注意。',
+    '巨門': '⭐ <b>言語で食う星</b>——講師・カウンセラー・書き手。<b>「口舌の災い」は、口が仕事にならない社会での読みである</b>。',
+    '天相': '<b>仲介・調停</b>。場を整える力。',
+    '天梁': '<b>原則・相談役・監査</b>。⚠️ 頑固に転べば「私は正しい」の型。',
+    '七殺': '<b>一点集中・専門職・修羅場に強い</b>。',
+    '破軍': '⭐ <b>再構成・作り直し・再定義</b>。「戦国武将」として渡した実例あり（2026-07-20）。',
+    '擎羊': '<b>鋭さ・切る力</b>。外科的に問題を断つ人。⚠️ 指摘に防衛で返しやすい。',
+    '陀羅': '<b>粘り・反芻・長く噛む力</b>。⚠️ 同じ地点を回りやすい。',
+    '火星': '<b>瞬発力・爆発力</b>。火は外へ出る。',
+    '鈴星': '<b>瞬発力・爆発力</b>。鈴は内へ籠もる。',
+    '地空': '⭐ <b>手放す力・非物質志向・着想の飛躍</b>。「財が残らない」は蓄財が唯一の吉だった社会の読み。',
+    '地劫': '⭐ <b>手放す力・非物質志向・着想の飛躍</b>。「財が残らない」は蓄財が唯一の吉だった社会の読み。',
+  };
+
+  // ---- 四化 ----
+  var HUA = {
+    '祿': '<b>流れがつく・話が回る</b>。',
+    '權': '<b>主導権</b>。⚠️ 指摘を権威争いに変える回路にもなる。',
+    '科': '<b>体裁・評判</b>。⚠️ 体面を守るために、誤りを認めにくくなる面。',
+    '忌': '<b>執着・滞留</b>。⭐ ただし<b>深く掘る力</b>でもある——研究者・職人・専門家の星として読める。',
+  };
+
+  // ---- 格局 ----
+  var KAKU = {
+    '殺破狼': '⭐ <b>古典で最も割を食っている格局</b>。「動乱・波乱・一所に留まらぬ」という評は、<b>定住が吉だった社会の記録</b>である。転職・独立・再起動が当たり前の現代では、これは<b>適応型に近い</b>。<br>⭐ 実演済み（2026-07-20）：休職中で自信を失っていた相談者（武曲・破軍・天鉞）に「本来のあなたは戦国武将のようなもので、自分が評価される場所へ貪欲に行かねばならない」と渡し、深く納得された。<b>格局を凶と読まず、置き場所の不一致と読んだ</b>のが眼目。',
+  };
+
+  // ---- 大限（六十代以降に添える）----
+  var ROUNEN = '⭐ <b>「晩年運」がもう晩年ではない</b>。六十代の大限を「余生の下り坂」として読む古典寄りの語り口は、現代の相談者に対してはほぼ誤読になる。⚠️ 七十以降を主戦場として設計された命理は存在しない＝この面は占例で埋めるしかない。';
+
+  // ---- 構えの節（表の §1・§3冒頭・§4・§5・§6）----
+  var STANCE = [
+    ['この層の性格', '古典の記述（この盤の他の解説文）は<b>一字も書き換えていない</b>。⭐ 印で示すのがカヒノトの読み＝<b>象は動かさず、辞だけを繋ぎ直す</b>。宮を廃止したり星を作ったりはしない。<br>⚠️ <b>印のない行は、伝統的な宮意・星意からの演繹であって、検証された対応ではない。</b>⭐ は鑑定で既に実演したもの。⛔ は渡してはいけない線。<b>使ってみて外れたら書き換えること。</b>'],
+    ['宮についての原則', '⭐ <b>宮は「その人にとっての領域」であって、「持っているべき物」ではない。</b>配偶者がいない、子がいない、親と切れている——それは宮が欠けていることではなく、<b>その宮が別の実体で満たされている</b>ということだ。何で満たされているかを聞けばいい。'],
+    ['星の吉凶についての原則', '⭐ <b>古典の吉凶は絶対評価ではない。定住・農耕・官僚制に適応する型を吉とした、特定の社会構造への適応度の記録である。</b>適応先が変われば、同じ星の評価は動く。'],
+    ['奴僕宮を「交友宮」と呼ばない', '『紫微斗數全書』本文の語は<b>奴僕</b>（僕役・交友はいずれも後世の呼称）。同じ古典が夫妻宮を<b>妻妾宮</b>と書いており、現代はこれを夫妻宮と改めた——<b>同じ術の中に、良い改名と悪い改名が両方ある</b>。<br><b>妻妾→夫妻</b>＝象は動かず、男命専用の語が性別中立になった＝解像度は<b>上がった</b>（⭐ 良い改名）。<br><b>奴僕→交友</b>＝象が動き（下位者→友人一般）、兄弟宮と重なって解像度は<b>下がった</b>（⛔ 悪い改名）。<br>関係の宮は二本の軸で分かれている——<b>内／外</b>（兄弟＝内・奴僕＝外）と<b>上／下</b>（父母＝上・兄弟＝平・奴僕＝下）。交友への改名で死ぬのは<b>上下の軸</b>のほう。⚠️ 内容がまるごと落ちるのではない（現代の解説も下屬・弟子・聽眾まで読む）。落ちるのは<b>名が指す重心</b>であり、名は読みを引っぱる。<br>⭐ ゆえにカヒノトの立場は「古い名を守る保守」ではない。<b>改名を作法で選り分けているだけである。</b>'],
+    ['神経多様性についての一行', '<b>ADHD的な人は、古典の斗数でほぼ確実に「凶」の側へ落ちる。</b>擎羊は反発、陀羅は堂々巡り、火鈴は短気、破軍は破壊、貪狼は多欲——<b>新奇性の強さ・反応の速さ・関心の移り変わりを、そのまま凶と記した表だからである。</b><br>ゆえに使い方は一つ。<b>煞星は「凶」ではなく「速度と反応の型」として渡す。</b>⛔ ただし診断名は言わない。渡すのは名前ではなく<b>構造の説明</b>である。'],
+    ['男命・女命の古法', '⛔ <b>採らない。</b>女命を夫妻宮から読み始める・夫を通して人生を読む・「女命に殺破狼は凶」——これらはすべて<b>家に留まることが吉だった社会の記録</b>である。⚠️ ただし古書を読むこと自体はやめない（廃棄ではなく前提の明示）。<br>実務での代替：陰陽を<b>性別ではなく機能</b>に還元する。陰＝待つ手・受ける位／陽＝動く手・出る位。<b>同じ命盤を、性別を伏せたまま読めるかどうかが検算になる。</b>'],
+    ['渡し方', '<b>凶格を渡すときは、順序ごと渡す。</b>「凶」ではなく「この型は、こういう場所では損をして、こういう場所では効く」——<b>評価ではなく配置の話にする。</b><br>⛔ 内面の凶（不安・迷い・落ち込み）は予告の形で渡さない＝<b>予防接種</b>の形にする。外的な凶（金銭・健康・契約・人の悪意）は具体的に警告する。<br>⛔ <b>人を選別するために盤を立てない。</b>命盤は観測の前に結論を配ってしまう道具であり、貼った札を剥がす条件を持たない。'],
+    ['点検', '<b>その人は、自分の舵を握ったまま帰ったか。</b>'],
+  ];
+
+  var api = { PAL: PAL, STAR: STAR, HUA: HUA, KAKU: KAKU, ROUNEN: ROUNEN, STANCE: STANCE };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.ZiweiYomikae = api;
+})(typeof window !== 'undefined' ? window : globalThis);
 // DOM描画層。ZiweiBoard（整形層）と window.ziwei.astro（iztro）を使う。
 (function () {
   // 地支 → 4×4グリッドの [row, col]（伝統レイアウト：巳午未申を上辺、時計回り）
@@ -1176,8 +1267,16 @@
     '卯': [3, 1], '戌': [3, 4],
     '寅': [4, 1], '丑': [4, 2], '子': [4, 3], '亥': [4, 4]
   };
-  // 宮名：iztroの「僕役」をマスターの流儀「交友」に置換
-  var PNAME = { '僕役': '交友' };
+  // 宮名：iztroの「僕役」を、カヒノトの流儀「奴僕」に置換（→ 読み替え表-紫微斗数 §2 末尾）
+  // ⛔ 交友宮とは呼ばない＝象が動き（下位者→友人一般）解像度が下がる改名のため
+  var PNAME = { '僕役': '奴僕' };
+  // 読み替え層のヘルパ。古典の記述の「下」に、カヒノトの読みを一行足す。
+  function yomi(txt, extraCls) {
+    return txt ? '<div class="sline yomi' + (extraCls ? ' ' + extraCls : '') + '"><b class="ylabel">カヒノトの読み</b>　' + txt + '</div>' : '';
+  }
+  function yomiInline(txt) {
+    return txt ? '<span class="ymini"><b class="ymark">▸ 読み替え</b>　' + txt + '</span>' : '';
+  }
 
   function esc(s) { return String(s).replace(/[&<>]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]; }); }
   function mchip(m) { return m ? '<b class="m m-' + m + '" data-tip="hua:' + m + '">' + m + '</b>' : ''; }
@@ -1271,6 +1370,7 @@
     renderDetail(b, data.horo);         // 盤の下に詳細データ
     renderSansho(b.sansho, b.kakyoku);  // 命の核心（三方四正の総合読み）
     renderKakuDetail(b.kakyoku);        // 格局の詳しい読み
+    renderYomikae();                    // 読み替えの構え（固定の節）
     renderPalaces(data.cells);          // 十二宮詳解
   }
 
@@ -1287,7 +1387,7 @@
   // 各宮の読みの見出し（全宮を同じ構えで読めるように）
   var HEADWORD = {
     '命宮': '人格の核', '兄弟': '仲間との縁', '夫妻': '相手と結婚', '子女': '子の数と質',
-    '財帛': '金銭の型', '疾厄': '体質と養生', '遷移': '外での顔', '僕役': '友と顧客',
+    '財帛': '金銭の型', '疾厄': '体質と養生', '遷移': '外での顔', '僕役': '影響を与える対象',
     '官祿': '仕事と天職', '田宅': '家と基盤', '福德': '心の在り方', '父母': '目上との縁',
   };
 
@@ -1351,6 +1451,9 @@
         if (!txt) return;
         out += '<div class="sline"><b class="sname" data-tip="star:' + esc(s.name) + '">' + esc(s.name) + (s.b ? '（' + s.b + '）' : '') + '</b>　' + txt;
         if (s.m) out += '<b class="shua m-' + s.m + '">化' + s.m + '</b>' + ({ '祿': '＝この働きに財と縁が流れ込み、発展が加速する。', '權': '＝この働きが強く前面に出て、主導権と推進力を帯びる。', '科': '＝この働きに名声と品位が添い、穏やかな助けを呼ぶ。', '忌': '＝この働きに執着と滞りが絡む。この宮はこの命の課題の在り処。' })[s.m];
+        var Y = ZiweiYomikae;
+        if (Y.STAR[s.name]) out += yomiInline(Y.STAR[s.name]);
+        if (s.m && Y.HUA[s.m]) out += yomiInline('化' + s.m + '＝' + Y.HUA[s.m]);
         out += '</div>';
       });
     } else {
@@ -1376,6 +1479,7 @@
       var cls = s.cls === 'sha' ? ' sha' : s.cls === 'lu' ? ' lu' : ' luck';
       out += '<div class="sline' + cls + '"><b class="sname" data-tip="star:' + esc(s.name) + '">' + esc(s.name) + '</b>　' + txt;
       if (s.m) out += '<b class="shua m-' + s.m + '">化' + s.m + '</b>';
+      if (ZiweiYomikae.STAR[s.name]) out += yomiInline(ZiweiYomikae.STAR[s.name]);
       out += '</div>';
     });
     return out;
@@ -1398,7 +1502,8 @@
     if (dg && c.decadal) {
       out += '<div class="sline flow"><b class="fk">大限 ' + c.decadal[0] + '–' + c.decadal[1] + '歳'
         + (c.decYears ? '（' + c.decYears[0] + '–' + String(c.decYears[1]).slice(-2) + '）' : '') + '</b>　' + dg
-        + (c.isDecadal ? '<b class="fnow">← 今ここ</b>' : '') + '</div>';
+        + (c.isDecadal ? '<b class="fnow">← 今ここ</b>' : '')
+        + (c.decadal[1] >= 60 ? yomiInline(ZiweiYomikae.ROUNEN) : '') + '</div>'; // 六十代に届く大限に添える
     }
     if (c.flowYear) {
       var ry = KF.RYUNEN[c.flowYear] || '';
@@ -1411,9 +1516,10 @@
   function buildReading(c, pn, cells) {
     var meaning = (ZiweiTip.TIP.palace[pn + '宮'] || '');
     var head = '<b>' + starList(c) + '</b>　' + meaning;
+    var pyomi = yomi(ZiweiYomikae.PAL[c.name], 'pal'); // 宮そのものの読み替え（古典の宮意の直下に置く）
     var stars = starDetails(c, cells) + subDetails(c) + zatsuDetails(c);
     var body = c.name === '夫妻' ? spouseReading(c) : c.name === '子女' ? childReading(c) : genericReading(c);
-    return head + stars + '<div class="sline">' + body + '</div>' + flowDetails(c);
+    return head + pyomi + stars + '<div class="sline">' + body + '</div>' + flowDetails(c);
   }
 
   // 命の核心＝三方四正の総合読み（鑑定の締めの一段）
@@ -1453,14 +1559,24 @@
     var el = document.getElementById('kakudetail');
     var KK = ZiweiKakuFlow.KAKU;
     var out = '';
+    var KY = ZiweiYomikae.KAKU;
     if (kk.main.key && KK[kk.main.key]) {
-      out += '<div class="krow main"><div class="kh">' + kk.main.name + '<span class="ktag">主格</span></div><div class="kbody">' + KK[kk.main.key] + '</div></div>';
+      out += '<div class="krow main"><div class="kh">' + kk.main.name + '<span class="ktag">主格</span></div><div class="kbody">' + KK[kk.main.key] + yomi(KY[kk.main.key]) + '</div></div>';
     }
     kk.specials.forEach(function (nm) {
-      if (KK[nm]) out += '<div class="krow"><div class="kh">' + nm + '<span class="ktag sp">特殊格局</span></div><div class="kbody">' + KK[nm] + '</div></div>';
+      if (KK[nm]) out += '<div class="krow"><div class="kh">' + nm + '<span class="ktag sp">特殊格局</span></div><div class="kbody">' + KK[nm] + yomi(KY[nm]) + '</div></div>';
     });
     if (kk.haku) out += '<div class="krow haku"><div class="kh">破格の注意</div><div class="kbody">吉格が成立していても、四煞（羊陀火鈴）・劫空・化忌が絡むと「<b>秀而不實</b>」＝才能はあるが実を結びにくい形に割り引かれる。この盤は煞が三方に絡んでおり、格の力を額面どおりに受け取らず、守りの仕組みで補うこと。</div></div>';
     el.innerHTML = out;
+  }
+
+  // 読み替えの構え（盤に依らない固定の節。渡し方と⛔の線をここに集める）
+  function renderYomikae() {
+    var el = document.getElementById('yomikae');
+    if (!el) return;
+    el.innerHTML = ZiweiYomikae.STANCE.map(function (r) {
+      return '<div class="krow yomirow"><div class="kh">' + r[0] + '</div><div class="kbody">' + r[1] + '</div></div>';
+    }).join('');
   }
 
   function renderPalaces(cells) {
